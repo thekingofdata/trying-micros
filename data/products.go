@@ -10,7 +10,11 @@ import (
 	"github.com/go-playground/validator/v10"
 )
 
+// Product defines the structure for an API product
+// swagger:model
 type Product struct {
+	// the id for product
+	// required: true
 	ID          int     `json:"id"`
 	Name        string  `json:"name" validate:"required"`
 	Description string  `json:"description"`
@@ -66,6 +70,16 @@ func UpdateProduct(id int, prod *Product) error {
 
 	prod.ID = id
 	productList[index] = prod
+	return nil
+}
+
+func DeleteProduct(id int) error {
+	_, index, err := findProductById(id)
+	if err != nil {
+		return err
+	}
+
+	productList = append(productList[:index], productList[index+1:]...)
 	return nil
 }
 
